@@ -166,12 +166,7 @@ for i in range(len(precios_2024)):
     sum_p0_qt += precios_2024[i] * cantidades_2026[i]
 paasche = float((sum_pt_qt / sum_p0_qt) * 100)
 fisher = float(math.sqrt(laspeyres * paasche))
-
-# =========================================================================
-# LATEX CON REDACCIÓN HUMANA Y NATURAL
-# =========================================================================
 print("Escribiendo el documento LaTeX...")
-
 latex_code = f"""\\documentclass[12pt]{{article}}
 \\usepackage[utf8]{{inputenc}}
 \\usepackage[spanish]{{babel}}
