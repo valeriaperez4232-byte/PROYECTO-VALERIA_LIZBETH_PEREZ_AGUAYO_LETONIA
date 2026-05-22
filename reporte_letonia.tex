@@ -98,7 +98,7 @@ Para contrastar el efecto de la pérdida de información cuando se sintetizan ba
 \section{Medidas de Dispersión y Volatilidad Structural}
 El análisis de la variabilidad permite entender el grado de riesgo o estabilidad que presenta la contratación en Letonia frente a los ciclos económicos.
 \begin{itemize}
-    \item \textbf{Rango Absoluto:} 20.29\%. Mide la distancia total entre el peor escenario de empleo registrado (crisis) y el punto máximo de expansión laboral.
+    \item \textbf{Rango Absoluto:} 20.29\%. Mide la distancia total entre el peor escenario de empleo registrado (crisis) and el punto máximo de expansión laboral.
     \item \textbf{Rango Intercuartílico ($IQR$):} 7.80\%. Al calcular la diferencia entre el tercer y el primer cuartil ($Q_3 - Q_1$), se aísla el 50\% central de los datos. Que este valor sea considerablemente menor al rango demuestra que la economía báltica tiende a mantener el empleo estable en la mayoría de los periodos, dejando los valores extremos para eventos muy atípicos.
     \item \textbf{Varianza Poblacional ($\sigma^2$):} 16.2885\% $^2$. Es el promedio de los desvíos cuadráticos respecto a la media. Su cálculo se ejecutó de forma explícita en Python celda por celda:
     $$\sigma^2 = \frac{1}{1,000,000} \sum_{i=1}^{1,000,000} (x_i - \bar{X})^2 = 16.2885$$
@@ -115,13 +115,13 @@ Tomando como base un panel de discusión integrado por $n=15$ analistas económi
     \item \textbf{Modelado de Combinaciones:} Si se requiere elegir un subcomité técnico de $r=4$ personas donde el orden de selección carece de relevancia, el cálculo factorial manual determina que existen \textbf{1365} combinaciones posibles:
     $$C^n_r = \frac{n!}{r!(n-r)!} = 1365$$
     \item \textbf{Modelado de Permutaciones:} Si por el contrario, el orden de los nombramientos sí importa porque los puestos implican jerarquías distintas (por ejemplo: director, asesor, relator y auditor), el espacio de configuraciones posibles se expande a \textbf{32760} formas distintas:
-    $$P^n_r = \frac{n!}{(n-r)!} = 32760$$
+    $$P^n_r = \frac{n!} {(n-r)!} = 32760$$
 \end{itemize}
 
 \subsection{Probabilidad Condicional y Teorema de Bayes}
 Para estudiar las asimetrías del empleo, se planteó un modelo donde el mercado de Letonia se divide en sector formal ($80\%$) e informal ($20\%$). Sabiendo que la probabilidad de tener estudios superiores es del $45\%$ en la formalidad y del $10\%$ en la informalidad, la probabilidad total de seleccionar un profesionista al azar es del 38.00\%. 
 
-Si el investigador encuentra a un trabajador con educación superior y desea calcular la probabilidad a posteriori de que este opere en la formalidad, la aplicación del \textbf{Teorema de Bayes} ofrece un resultado contundente:
+Si el investigador encuentra a un trabajador con educación superior y desea calcular la probabilidad a posteriori de que este opere en la formalidad, la aplicación del \textbf{Teorema de Bayes} ofrece un resultado contundente calculado automáticamente por el programa:
 $$P(\text{Formal} | \text{Alta Educ.}) = \frac{P(\text{Alta} | \text{Formal}) \cdot P(\text{Formal})}{P(\text{Alta Total})} = \frac{(0.45)(0.80)}{0.3800} = \textbf{94.74\%}$$
 Esto comprueba que en Letonia, la educación formal avanzada funciona como un filtro altamente efectivo contra la informalidad laboral.
 

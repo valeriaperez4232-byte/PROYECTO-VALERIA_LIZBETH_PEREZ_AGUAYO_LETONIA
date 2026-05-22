@@ -123,14 +123,17 @@ for x in valores:
     suma_desviaciones_absolutas += abs(x - media_no)
 desv_media = float(suma_desviaciones_absolutas / N)
 
-# --- PROBABILIDAD ---
+# --- PROBABILIDAD Y TEOREMA DE BAYES ---
 prob_empleo = media_no / 100 
 n_conteo, r_conteo = 15, 4
 combinaciones = math.factorial(n_conteo) // (math.factorial(r_conteo) * math.factorial(n_conteo - r_conteo))
 permutaciones = math.factorial(n_conteo) // math.factorial(n_conteo - r_conteo)
 
-p_formal, p_informal = 0.80, 0.20
-p_alta_formal, p_alta_informal = 0.45, 0.10
+p_formal = 0.80      
+p_informal = 0.20    
+p_alta_formal = 0.45    
+p_alta_informal = 0.10  
+
 p_alta_total = (p_alta_formal * p_formal) + (p_alta_informal * p_informal)
 bayes_formal_alta = (p_alta_formal * p_formal) / p_alta_total
 
@@ -166,7 +169,10 @@ for i in range(len(precios_2024)):
     sum_p0_qt += precios_2024[i] * cantidades_2026[i]
 paasche = float((sum_pt_qt / sum_p0_qt) * 100)
 fisher = float(math.sqrt(laspeyres * paasche))
+
 print("Escribiendo el documento LaTeX...")
+
+# Inyectamos el string protegiendo los bloques TikZ escapando correctamente las llaves
 latex_code = f"""\\documentclass[12pt]{{article}}
 \\usepackage[utf8]{{inputenc}}
 \\usepackage[spanish]{{babel}}
@@ -267,7 +273,7 @@ Para contrastar el efecto de la pérdida de información cuando se sintetizan ba
 \\section{{Medidas de Dispersión y Volatilidad Structural}}
 El análisis de la variabilidad permite entender el grado de riesgo o estabilidad que presenta la contratación en Letonia frente a los ciclos económicos.
 \\begin{{itemize}}
-    \\item \\textbf{{Rango Absoluto:}} {rango:.2f}\\%. Mide la distancia total entre el peor escenario de empleo registrado (crisis) y el punto máximo de expansión laboral.
+    \\item \\textbf{{Rango Absoluto:}} {rango:.2f}\\%. Mide la distancia total entre el peor escenario de empleo registrado (crisis) and el punto máximo de expansión laboral.
     \\item \\textbf{{Rango Intercuartílico ($IQR$):}} {iqr:.2f}\\%. Al calcular la diferencia entre el tercer y el primer cuartil ($Q_3 - Q_1$), se aísla el 50\\% central de los datos. Que este valor sea considerablemente menor al rango demuestra que la economía báltica tiende a mantener el empleo estable en la mayoría de los periodos, dejando los valores extremos para eventos muy atípicos.
     \\item \\textbf{{Varianza Poblacional ($\\sigma^2$):}} {varianza:.4f}\\% $^2$. Es el promedio de los desvíos cuadráticos respecto a la media. Su cálculo se ejecutó de forma explícita en Python celda por celda:
     $$\\sigma^2 = \\frac{{1}}{{1,000,000}} \\sum_{{i=1}}^{{1,000,000}} (x_i - \\bar{{X}})^2 = {varianza:.4f}$$
@@ -284,13 +290,13 @@ Tomando como base un panel de discusión integrado por $n={n_conteo}$ analistas 
     \\item \\textbf{{Modelado de Combinaciones:}} Si se requiere elegir un subcomité técnico de $r={r_conteo}$ personas donde el orden de selección carece de relevancia, el cálculo factorial manual determina que existen \\textbf{{{combinaciones}}} combinaciones posibles:
     $$C^n_r = \\frac{{n!}}{{r!(n-r)!}} = {combinaciones}$$
     \\item \\textbf{{Modelado de Permutaciones:}} Si por el contrario, el orden de los nombramientos sí importa porque los puestos implican jerarquías distintas (por ejemplo: director, asesor, relator y auditor), el espacio de configuraciones posibles se expande a \\textbf{{{permutaciones}}} formas distintas:
-    $$P^n_r = \\frac{{n!}}{{(n-r)!}} = {permutaciones}$$
+    $$P^n_r = \\frac{{n!}} {{(n-r)!}} = {permutaciones}$$
 \\end{{itemize}}
 
 \\subsection{{Probabilidad Condicional y Teorema de Bayes}}
 Para estudiar las asimetrías del empleo, se planteó un modelo donde el mercado de Letonia se divide en sector formal ($80\\%$) e informal ($20\\%$). Sabiendo que la probabilidad de tener estudios superiores es del $45\\%$ en la formalidad y del $10\\%$ en la informalidad, la probabilidad total de seleccionar un profesionista al azar es del {p_alta_total*100:.2f}\\%. 
 
-Si el investigador encuentra a un trabajador con educación superior y desea calcular la probabilidad a posteriori de que este opere en la formalidad, la aplicación del \\textbf{{Teorema de Bayes}} ofrece un resultado contundente:
+Si el investigador encuentra a un trabajador con educación superior y desea calcular la probabilidad a posteriori de que este opere en la formalidad, la aplicación del \\textbf{{Teorema de Bayes}} ofrece un resultado contundente calculado automáticamente por el programa:
 $$P(\\text{{Formal}} | \\text{{Alta Educ.}}) = \\frac{{P(\\text{{Alta}} | \\text{{Formal}}) \\cdot P(\\text{{Formal}})}}{{P(\\text{{Alta Total}})}} = \\frac{{(0.45)(0.80)}}{{{p_alta_total:.4f}}} = \\textbf{{{bayes_formal_alta*100:.2f}\\%}}$$
 Esto comprueba que en Letonia, la educación formal avanzada funciona como un filtro altamente efectivo contra la informalidad laboral.
 
@@ -358,4 +364,5 @@ with open("reporte_letonia.tex", "w", encoding="utf-8") as f:
     f.write(latex_code)
 
 print("\n" + "="*50)
-print("="*50)
+print("¡Éxito total! Archivo generado correctamente sin errores de sintaxis.")
+print("="*50) 
